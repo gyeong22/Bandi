@@ -1,0 +1,231 @@
+.root {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+@media (min-width: 640px) {
+  .root {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .root {
+    margin-left: -0.35rem;
+    justify-content: flex-start;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .root {
+    margin-left: -0.65rem;
+  }
+}
+
+/* 디스크 시각·히트 영역 — 너무 크면 왼쪽만 넓어지고 메뉴 글자 폭이 부족해짐 */
+.discColumn {
+  position: relative;
+  width: min(38vw, 175px);
+  flex-shrink: 0;
+  height: min(340px, min(56vmin, calc(100vw - 11rem)));
+  max-height: min(52vh, 340px);
+}
+
+@media (min-width: 640px) {
+  .discColumn {
+    width: min(40vw, 200px);
+  }
+}
+
+@media (min-width: 768px) {
+  .discColumn {
+    width: min(42vw, 210px);
+  }
+}
+
+.discInteractive {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: min(340px, min(56vmin, calc(100vw - 11rem)));
+  width: min(340px, min(56vmin, calc(100vw - 11rem)));
+  max-height: min(52vh, 340px);
+  max-width: min(92vw, 340px);
+  transform: translate(-48%, -50%);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+@media (min-width: 640px) {
+  .discInteractive {
+    transform: translate(-49%, -50%);
+  }
+}
+
+@media (min-width: 768px) {
+  .discInteractive {
+    transform: translate(-50%, -50%);
+  }
+}
+
+.discInteractive:active {
+  cursor: grabbing;
+}
+
+.discRotate {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  transform: rotate(var(--disc-rotation, 0deg));
+}
+
+.discRotateAnimating {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.discRotateDragging {
+  transition: none;
+}
+
+.discImage {
+  pointer-events: none;
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 25px 25px rgb(0 0 0 / 0.15));
+}
+
+.nav {
+  position: relative;
+  z-index: 10;
+  margin-left: -0.45rem;
+  min-height: 0;
+  /* 라벨이 단어 단위로 줄바꿈되도록 최소 가로 확보 */
+  min-width: 9.5rem;
+  flex: 1 1 0%;
+  height: min(340px, min(56vmin, calc(100vw - 11rem)));
+  max-height: min(52vh, 340px);
+  max-width: min(calc(100vw - 10rem), 24rem);
+}
+
+@media (min-width: 640px) {
+  .nav {
+    margin-left: -1.2rem;
+    min-width: 11rem;
+    max-width: min(100%, 22rem);
+  }
+}
+
+@media (min-width: 768px) {
+  .nav {
+    margin-left: -1.85rem;
+    min-width: 12.5rem;
+    max-width: min(100%, 26rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .nav {
+    margin-left: -2.5rem;
+  }
+}
+
+/* --menu-stack-y: TS에서만 설정 (항목 간격은 RecordMenu.tsx의 MENU_STACK_STEP_REM 과 동기화) */
+.menuItem {
+  position: absolute;
+  left: -3.5rem;
+  top: 50%;
+  max-width: 100%;
+  transform-origin: left center;
+  text-align: left;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+  transform: translate3d(
+    var(--menu-offset-x),
+    calc(-50% + var(--menu-stack-y, 0rem)),
+    0
+  );
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.3s ease,
+    font-weight 0.3s ease;
+}
+
+.menuItemOffsetActive {
+  /* 선택 항목 — 비활성보다 왼쪽에 두려면 offset을 더 작게 */
+  --menu-offset-x: -0.45rem;
+}
+
+.menuItemOffsetInactive {
+  --menu-offset-x: 0.42rem;
+}
+
+.menuItemActive {
+  z-index: 2;
+  width: max-content;
+  max-width: min(100%, 28rem);
+  min-width: 11.5rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.375;
+  color: #ffffff;
+}
+
+@media (min-width: 640px) {
+  .menuItemActive {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .menuItemActive {
+    min-width: 14rem;
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+}
+
+.menuItemInactive {
+  z-index: 1;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.375;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.menuItemInactive:hover {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+@media (min-width: 640px) {
+  .menuItemInactive {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .menuItemInactive {
+    font-size: 0.9375rem;
+  }
+}
