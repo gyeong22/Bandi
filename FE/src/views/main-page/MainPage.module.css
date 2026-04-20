@@ -19,6 +19,23 @@
   animation: spin 10s linear infinite;
 }
 
+.subtitle {
+  position: relative;
+  z-index: 1;
+  margin-top: -12rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.25rem;
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+
+.logo {
+  position: relative;
+  z-index: 1;
+  margin-top: -7rem;
+  object-fit: contain;
+}
+
 @keyframes spin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
