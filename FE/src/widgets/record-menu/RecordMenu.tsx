@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname, useRouter } from "next/navigation";
 import {
   useCallback,
   useEffect,
@@ -9,7 +10,11 @@ import {
   useState,
 } from "react";
 
-import { RECORD_MENU_ITEMS } from "./record-menu.constants";
+import {
+  RECORD_MENU_ITEMS,
+  RECORD_MENU_PATHS,
+  recordMenuIndexFromPathname,
+} from "./record-menu.constants";
 import styles from "./RecordMenu.module.css";
 
 const SEGMENT_DEG = 360 / RECORD_MENU_ITEMS.length;
@@ -60,7 +65,13 @@ export type RecordMenuProps = {
 };
 
 export function RecordMenu({ onActiveIndexChange }: RecordMenuProps) {
-  const [rotation, setRotation] = useState(0);
+  const pathname = usePathname();
+  /** `usePathname()`은 `string | null` — 라우팅 비교·인덱스 계산은 항상 문자열로 통일 */
+  const pathForMenu = pathname ?? "/";
+  const router = useRouter();
+  const [rotation, setRotation] = useState(
+    () => recordMenuIndexFromPathname(pathForMenu) * SEGMENT_DEG,
+  );
   const [isDragging, setIsDragging] = useState(false);
   const lastAngleRef = useRef<number | null>(null);
   const areaRef = useRef<HTMLDivElement>(null);
@@ -69,6 +80,20 @@ export function RecordMenu({ onActiveIndexChange }: RecordMenuProps) {
     () => rotationToActiveIndex(rotation),
     [rotation],
   );
+
+  useEffect(() => {
+    const idx = recordMenuIndexFromPathname(pathForMenu);
+    setRotation(idx * SEGMENT_DEG);
+  }, [pathForMenu]);
+
+  useEffect(() => {
+    if (isDragging) return;
+    const idx = rotationToActiveIndex(rotation);
+    const nextPath = RECORD_MENU_PATHS[idx];
+    if (nextPath !== pathForMenu) {
+      router.push(nextPath);
+    }
+  }, [rotation, isDragging, pathForMenu, router]);
 
   useEffect(() => {
     onActiveIndexChange?.(activeIndex);

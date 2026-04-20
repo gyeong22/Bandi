@@ -1,1 +1,1 @@
-export { HomePage } from "./HomePage";
+export { HOME_PAGE_COPY } from "./home-page.constants";

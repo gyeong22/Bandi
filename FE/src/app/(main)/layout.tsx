@@ -1,11 +1,13 @@
 import { MainHeader } from "@/shared/ui/main-header";
-import { HomeWorkspace } from "@/widgets/home-workspace";
 import { RecordMenu } from "@/widgets/record-menu";
 
-import { HOME_PAGE_COPY } from "./home-page.constants";
-import styles from "./HomePage.module.css";
+import styles from "@/views/home-page/HomePage.module.css";
 
-export function HomePage() {
+export default function MainRouteLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <div className={styles.root}>
       <MainHeader />
@@ -15,9 +17,7 @@ export function HomePage() {
           <RecordMenu />
         </div>
 
-        <main className={styles.main}>
-          <HomeWorkspace {...HOME_PAGE_COPY} />
-        </main>
+        <main className={styles.main}>{children}</main>
       </div>
     </div>
   );
