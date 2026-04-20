@@ -1,0 +1,15 @@
+.root {
+  align-self: stretch;
+  width: 100%;
+  padding-top: 0.25rem;
+}
+
+.title {
+  margin: 0;
+  text-align: left;
+  font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: #e2e8f0;
+}
