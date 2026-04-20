@@ -8,7 +8,7 @@ export default function HomeLayout({
   return (
     <div className={styles.root}>
       <MainHeader />
-      <main className={styles.main}>{children}</main>
+      {children}
     </div>
   );
 }
