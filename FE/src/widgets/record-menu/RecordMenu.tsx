@@ -88,6 +88,8 @@ export function RecordMenu({ onActiveIndexChange }: RecordMenuProps) {
 
   useEffect(() => {
     if (isDragging) return;
+    const isMenuPath = (RECORD_MENU_PATHS as readonly string[]).includes(pathForMenu);
+    if (!isMenuPath) return;
     const idx = rotationToActiveIndex(rotation);
     const nextPath = RECORD_MENU_PATHS[idx];
     if (nextPath !== pathForMenu) {
