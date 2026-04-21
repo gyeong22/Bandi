@@ -13,7 +13,7 @@ export default function MainRouteLayout({
   return (
     <div className={styles.root}>
       <Link href="/" className={styles.logoLink}>
-        <Image src="/logo.png" alt="Bandi logo" width={120} height={40} />
+        <Image src="/logo.png" alt="Bandi logo" width={180} height={60} />
       </Link>
       <MainHeader />
 
