@@ -44,13 +44,13 @@ export function MainPage() {
         {MAIN_PAGE_FEATURES.map((feature, index) => {
           const Icon = FEATURE_ICONS[index];
           return (
-            <article key={feature.key} className={styles.card}>
+            <Link key={feature.key} href={feature.href} className={styles.card}>
               <div className={styles.cardIcon}>
                 <Icon size={40} color="white" strokeWidth={1.5} />
               </div>
               <h2 className={styles.cardTitle}>{feature.title}</h2>
               <p className={styles.cardDesc}>{feature.desc}</p>
-            </article>
+            </Link>
           );
         })}
       </section>
