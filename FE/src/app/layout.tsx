@@ -15,8 +15,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Music Sheet",
+  title: "Bandi",
   description: "Upload audio and create sheet music",
+  icons: {
+    icon: "/B.png",
+  },
 };
 
 export default function RootLayout({
