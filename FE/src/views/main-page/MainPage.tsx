@@ -57,7 +57,8 @@ export function MainPage() {
 
       <div className={styles.ctaWrapper}>
         <Link href={MAIN_PAGE_COPY.ctaHref} className={styles.ctaButton}>
-          {MAIN_PAGE_COPY.cta}
+          <span>{MAIN_PAGE_COPY.cta}</span>
+          <span></span>
         </Link>
       </div>
     </div>
