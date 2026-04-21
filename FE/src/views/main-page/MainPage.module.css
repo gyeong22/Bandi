@@ -39,7 +39,7 @@
 .logo {
   position: relative;
   z-index: 1;
-  margin-top: -5rem;
+  margin-top: -3rem;
   object-fit: contain;
   width: 24rem;
   height: auto;
