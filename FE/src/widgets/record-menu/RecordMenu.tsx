@@ -28,6 +28,8 @@ const WHEEL_SENSITIVITY = 0.42;
 const WHEEL_MAX_DEG = 88;
 /** 아주 작은 deltaY에도 최소 이 각도만큼은 돌림 (트랙패드) */
 const WHEEL_MIN_DEG = 14;
+/** 각도 델타 정규화 기준 — 180° 초과 시 반대 방향으로 보정 */
+const ANGLE_HALF_CIRCLE = 180;
 
 function menuStackVar(stackOffsetRem: number): React.CSSProperties {
   return {
@@ -128,8 +130,8 @@ export function RecordMenu({ onActiveIndexChange }: RecordMenuProps) {
       const rect = el.getBoundingClientRect();
       const angle = getPointerAngleDeg(event.clientX, event.clientY, rect);
       let delta = angle - lastAngleRef.current;
-      if (delta > 180) delta -= 360;
-      if (delta < -180) delta += 360;
+      if (delta > ANGLE_HALF_CIRCLE) delta -= 360;
+      if (delta < -ANGLE_HALF_CIRCLE) delta += 360;
       lastAngleRef.current = angle;
       applyDelta(delta);
     },

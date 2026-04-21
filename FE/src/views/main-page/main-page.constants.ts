@@ -9,16 +9,16 @@ export const MAIN_PAGE_FEATURES = [
   {
     key: "upload",
     title: "음악 업로드",
-    desc: "업로드 한 번으로\n밴드 악보를 만들어보세요.",
+    desc: "음악을 업로드하면\n자동으로 악보를 만들어요.",
   },
   {
     key: "arrange",
     title: "음악 편곡",
-    desc: "업로드 한 번으로\n밴드 악보를 만들어보세요.",
+    desc: "밴드 파트별 악보를\n자동으로 편곡해요.",
   },
   {
     key: "feedback",
     title: "합주 피드백",
-    desc: "업로드 한 번으로\n밴드 악보를 만들어보세요.",
+    desc: "연주 녹음을 분석해\n합주 피드백을 제공해요.",
   },
 ] as const;
