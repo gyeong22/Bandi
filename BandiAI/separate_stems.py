@@ -75,11 +75,16 @@ def run_pipeline(
     drums_wav = stem_dir / "drums.wav"
     bass_wav = stem_dir / "bass.wav"
     other_wav = stem_dir / "other.wav"
+    guitar_wav = stem_dir / "guitar.wav"
+    piano_wav = stem_dir / "piano.wav"
+    
 
     ensure_exists(vocals_wav, "vocals.wav")
     ensure_exists(drums_wav, "drums.wav")
     ensure_exists(bass_wav, "bass.wav")
     ensure_exists(other_wav, "other.wav")
+    ensure_exists(guitar_wav, "guitar.wav")
+    ensure_exists(piano_wav, "piano.wav")
 
     print("\n=== 완료 ===")
     print(f"- Stem 폴더: {stem_dir}")
@@ -87,6 +92,8 @@ def run_pipeline(
     print(f"- drums : {drums_wav}")
     print(f"- bass  : {bass_wav}")
     print(f"- other : {other_wav}")
+    print(f"- guitar: {guitar_wav}")
+    print(f"- piano : {piano_wav}")
 
 
 def parse_args() -> argparse.Namespace:
