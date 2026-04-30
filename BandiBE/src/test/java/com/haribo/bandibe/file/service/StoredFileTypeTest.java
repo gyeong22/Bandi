@@ -1,5 +1,6 @@
 package com.haribo.bandibe.file.service;
 
+import com.haribo.bandibe.file.domain.StoredFileType;
 import com.haribo.bandibe.file.exception.FileUploadException;
 import org.junit.jupiter.api.Test;
 

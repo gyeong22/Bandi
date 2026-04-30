@@ -1,6 +1,9 @@
 package com.haribo.bandibe.file.service;
 
 import com.haribo.bandibe.file.config.FileUploadProperties;
+import com.haribo.bandibe.file.domain.StoredFileType;
+import com.haribo.bandibe.file.domain.ValidatedFileRequest;
+import com.haribo.bandibe.file.domain.ValidatedStoredObject;
 import com.haribo.bandibe.file.dto.FilePresignRequest;
 import com.haribo.bandibe.file.exception.FileUploadException;
 import java.util.Map;
