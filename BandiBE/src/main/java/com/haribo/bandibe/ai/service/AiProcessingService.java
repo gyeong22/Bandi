@@ -3,6 +3,10 @@ package com.haribo.bandibe.ai.service;
 import com.haribo.bandibe.ai.config.AiClientProperties;
 import com.haribo.bandibe.ai.dto.AiProcessRequest;
 import com.haribo.bandibe.ai.exception.AiProcessingException;
+import java.io.ByteArrayOutputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
@@ -17,13 +21,16 @@ import org.springframework.web.client.RestClientException;
 public class AiProcessingService {
 
     private static final String MP3_EXTENSION = ".mp3";
+    private static final byte[] PLACEHOLDER_PDF = buildPlaceholderPdf();
 
     private final RestClient.Builder restClientBuilder;
     private final AiClientProperties aiClientProperties;
 
     public byte[] process(AiProcessRequest request) {
         validateRequest(request);
-        validateAiClientConfigured();
+        if (!StringUtils.hasText(aiClientProperties.getBaseUrl())) {
+            return PLACEHOLDER_PDF;
+        }
 
         //TODO: 이 부분은 AI가 좀 더 진행된 이후로 수정할 것 (restClient 사용할지 다른 거 사용할지)
         try {
@@ -69,12 +76,6 @@ public class AiProcessingService {
         return StringUtils.hasText(value) && value.trim().toLowerCase(Locale.ROOT).endsWith(MP3_EXTENSION);
     }
 
-    private void validateAiClientConfigured() {
-        if (!StringUtils.hasText(aiClientProperties.getBaseUrl())) {
-            throw new AiProcessingException(HttpStatus.SERVICE_UNAVAILABLE, "AI_CLIENT_NOT_CONFIGURED", "AI base URL is not configured.");
-        }
-    }
-
     private String normalizeProcessPath() {
         String processPath = aiClientProperties.getProcessPath();
         if (!StringUtils.hasText(processPath)) {
@@ -88,5 +89,36 @@ public class AiProcessingService {
         if (StringUtils.hasText(apiKey)) {
             headers.setBearerAuth(apiKey.trim());
         }
+    }
+
+    private static byte[] buildPlaceholderPdf() {
+        String content = "BT /F1 18 Tf 40 80 Td (Bandi AI placeholder result) Tj ET\n";
+        String[] objects = {
+                "<< /Type /Catalog /Pages 2 0 R >>",
+                "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+                "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 144] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>",
+                "<< /Length " + content.getBytes(StandardCharsets.US_ASCII).length + " >>\nstream\n" + content + "endstream",
+                "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"
+        };
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        List<Integer> offsets = new ArrayList<>();
+        writeAscii(output, "%PDF-1.4\n");
+        for (int i = 0; i < objects.length; i++) {
+            offsets.add(output.size());
+            writeAscii(output, (i + 1) + " 0 obj\n" + objects[i] + "\nendobj\n");
+        }
+
+        int xrefOffset = output.size();
+        writeAscii(output, "xref\n0 6\n0000000000 65535 f \n");
+        for (Integer offset : offsets) {
+            writeAscii(output, String.format("%010d 00000 n \n", offset));
+        }
+        writeAscii(output, "trailer\n<< /Root 1 0 R /Size 6 >>\nstartxref\n" + xrefOffset + "\n%%EOF\n");
+        return output.toByteArray();
+    }
+
+    private static void writeAscii(ByteArrayOutputStream output, String value) {
+        output.writeBytes(value.getBytes(StandardCharsets.US_ASCII));
     }
 }

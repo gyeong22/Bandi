@@ -57,6 +57,18 @@ class AiProcessingServiceTest {
     }
 
     @Test
+    void processReturnsPlaceholderPdfWhenAiServerIsNotConfigured() {
+        properties.setBaseUrl("");
+
+        byte[] response = aiProcessingService.process(new AiProcessRequest(
+                "bandi-bucket",
+                "bandi/uploads/audio/sample.mp3"
+        ));
+
+        assertThat(response).startsWith("%PDF".getBytes());
+    }
+
+    @Test
     void processRejectsMissingBucket() {
         assertThatThrownBy(() -> aiProcessingService.process(new AiProcessRequest(
                 null,

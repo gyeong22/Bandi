@@ -6,9 +6,10 @@ import com.haribo.bandibe.job.dto.JobCreateRequest;
 import com.haribo.bandibe.job.dto.JobCreateResponse;
 import com.haribo.bandibe.job.dto.JobResponse;
 import com.haribo.bandibe.job.dto.JobStatusUpdateRequest;
+import com.haribo.bandibe.job.dto.WorkerJobStatusResponse;
 import com.haribo.bandibe.job.exception.JobException;
-import com.haribo.bandibe.job.queue.JobQueueProducer;
 import com.haribo.bandibe.job.repository.MusicJobRepository;
+import com.haribo.bandibe.job.worker.WorkerJobClient;
 import java.net.URI;
 import java.net.URISyntaxException;
 import lombok.RequiredArgsConstructor;
@@ -23,7 +24,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class MusicJobService {
 
     private final MusicJobRepository musicJobRepository;
-    private final JobQueueProducer jobQueueProducer;
+    private final WorkerJobClient workerJobClient;
 
     @Transactional
     public JobCreateResponse create(JobCreateRequest request) {
@@ -31,14 +32,25 @@ public class MusicJobService {
         validateHttpUrl(url, "INVALID_JOB_URL", "Only valid HTTP/HTTPS music URLs are allowed.");
 
         MusicJob job = musicJobRepository.save(MusicJob.pending(url));
-        enqueueAfterCommit(job.getId());
+        submitToWorkerAfterCommit(job.getId(), url);
 
         return new JobCreateResponse(job.getId());
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     public JobResponse get(Long jobId) {
-        return JobResponse.from(findJob(jobId));
+        MusicJob job = findJob(jobId);
+        synchronizeWorkerStatus(job, false);
+        return JobResponse.from(job);
+    }
+
+    @Transactional
+    public void verifyResultPdfAvailable(Long jobId) {
+        MusicJob job = findJob(jobId);
+        synchronizeWorkerStatus(job, true);
+        if (job.getStatus() != JobStatus.DONE) {
+            throw new JobException(HttpStatus.CONFLICT, "JOB_RESULT_NOT_READY", "Job result PDF is not ready.");
+        }
     }
 
     @Transactional
@@ -61,16 +73,34 @@ public class MusicJobService {
                 .orElseThrow(() -> new JobException(HttpStatus.NOT_FOUND, "JOB_NOT_FOUND", "Job not found."));
     }
 
-    private void enqueueAfterCommit(Long jobId) {
+    private void synchronizeWorkerStatus(MusicJob job, boolean required) {
+        try {
+            WorkerJobStatusResponse workerStatus = workerJobClient.getStatus(job.getId());
+            if (workerStatus != null && workerStatus.status() != null) {
+                job.updateStatus(
+                        workerStatus.status(),
+                        normalizeNullable(workerStatus.s3Url()),
+                        job.getDuration(),
+                        normalizeNullable(workerStatus.errorMessage())
+                );
+            }
+        } catch (JobException exception) {
+            if (required) {
+                throw exception;
+            }
+        }
+    }
+
+    private void submitToWorkerAfterCommit(Long jobId, String url) {
         if (!TransactionSynchronizationManager.isSynchronizationActive()) {
-            jobQueueProducer.enqueue(jobId);
+            workerJobClient.submit(jobId, url);
             return;
         }
 
         TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
             @Override
             public void afterCommit() {
-                jobQueueProducer.enqueue(jobId);
+                workerJobClient.submit(jobId, url);
             }
         });
     }
