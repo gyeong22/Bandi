@@ -1,0 +1,29 @@
+{
+  "title": "source",
+  "analysis": {
+    "bpm": 80.0,
+    "bpmSource": "madmom",
+    "beats": 4,
+    "beatType": 4,
+    "timeSignature": "4/4",
+    "beatDivision": 4
+  },
+  "outputs": {
+    "arrangement_input_midi": "/mnt/c/Users/SSAFY/Desktop/nkw601/project/S14P31C103/BandiAI/bandi_ai_output/happy-test-5/midi/source_arrangement_input.mid",
+    "bass_midi": "/mnt/c/Users/SSAFY/Desktop/nkw601/project/S14P31C103/BandiAI/bandi_ai_output/happy-test-5/midi/source_bass.mid",
+    "bass_musicxml": "/mnt/c/Users/SSAFY/Desktop/nkw601/project/S14P31C103/BandiAI/bandi_ai_output/happy-test-5/score/source_bass.musicxml",
+    "drums_midi": "/mnt/c/Users/SSAFY/Desktop/nkw601/project/S14P31C103/BandiAI/bandi_ai_output/happy-test-5/midi/source_drums.mid",
+    "drums_musicxml": "/mnt/c/Users/SSAFY/Desktop/nkw601/project/S14P31C103/BandiAI/bandi_ai_output/happy-test-5/score/source_\ucd5c\uc885_drums.musicxml",
+    "guitar_chords_midi": "/mnt/c/Users/SSAFY/Desktop/nkw601/project/S14P31C103/BandiAI/bandi_ai_output/happy-test-5/midi/source_guitar_chords.mid",
+    "guitar_chords_musicxml": "/mnt/c/Users/SSAFY/Desktop/nkw601/project/S14P31C103/BandiAI/bandi_ai_output/happy-test-5/score/guitar/source_guitar_chords.musicxml",
+    "guitar_melody_midi": "/mnt/c/Users/SSAFY/Desktop/nkw601/project/S14P31C103/BandiAI/bandi_ai_output/happy-test-5/midi/source_guitar_melody.mid",
+    "guitar_melody_musicxml": "/mnt/c/Users/SSAFY/Desktop/nkw601/project/S14P31C103/BandiAI/bandi_ai_output/happy-test-5/score/guitar/source_guitar_melody.musicxml",
+    "piano_midi": "/mnt/c/Users/SSAFY/Desktop/nkw601/project/S14P31C103/BandiAI/bandi_ai_output/happy-test-5/midi/source_piano_playable.mid",
+    "piano_musicxml": "/mnt/c/Users/SSAFY/Desktop/nkw601/project/S14P31C103/BandiAI/bandi_ai_output/happy-test-5/score/source_piano_playable.musicxml",
+    "piano_raw_midi": "/mnt/c/Users/SSAFY/Desktop/nkw601/project/S14P31C103/BandiAI/bandi_ai_output/happy-test-5/midi/source_piano_raw.mid",
+    "source_mp3": "/mnt/c/Users/SSAFY/Desktop/nkw601/project/S14P31C103/BandiAI/bandi_ai_output/happy-test-5/input/source.mp3",
+    "vocal_melody_midi": "/mnt/c/Users/SSAFY/Desktop/nkw601/project/S14P31C103/BandiAI/bandi_ai_output/happy-test-5/midi/source_vocal_melody.mid",
+    "vocal_melody_musicxml": "/mnt/c/Users/SSAFY/Desktop/nkw601/project/S14P31C103/BandiAI/bandi_ai_output/happy-test-5/score/source_vocal_melody.musicxml"
+  },
+  "resultPdf": "BandiBE currently serves classpath pdf/test.pdf for completed jobs."
+}
